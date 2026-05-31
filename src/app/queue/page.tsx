@@ -1,31 +1,26 @@
-
 'use client';
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
   Users, UserPlus, RefreshCw, CheckCircle, XCircle, Clock, 
-  Search, Filter, Play, Pause, ChevronRight, Phone, Stethoscope, 
-  MoreVertical, Calendar, User, AlertCircle, ArrowRightCircle
+  Search, Filter, Play, Pause, Phone, Stethoscope, 
+  MoreVertical, Calendar, User, AlertCircle, ArrowRightCircle,
+  ChevronDown
 } from 'lucide-react';
 
 // --- MOCK DATA ---
 const initialBookings = [
   { id: 101, customerName: "Arpan Biswas", phone: "9876543210", doctor: "Dr. Roy (Cardio)", bookedToken: 1, actualToken: 1, attendance: "present", status: "visited", time: "09:00 AM" },
   { id: 102, customerName: "Riya Sharma", phone: "9876543211", doctor: "Dr. Roy (Cardio)", bookedToken: 2, actualToken: 2, attendance: "present", status: "inside", time: "09:15 AM" },
-  { id: 103, customerName: "Amit Patel", phone: "9876543212", doctor: "Dr. Sen (Ortho)", bookedToken: 3, actualToken: 3, attendance: "present", status: "called", time: "09:30 AM" },
-  { id: 104, customerName: "Priya Singh", phone: "9876543213", doctor: "Dr. Roy (Cardio)", bookedToken: 4, actualToken: 4, attendance: "present", status: "waiting", time: "09:45 AM" },
-  { id: 105, customerName: "Rahul Verma", phone: "9876543214", doctor: "Dr. Sen (Ortho)", bookedToken: 5, actualToken: null, attendance: "absent", status: "waiting", time: "10:00 AM" },
-  { id: 106, customerName: "Sneha Gupta", phone: "9876543215", doctor: "Dr. Roy (Cardio)", bookedToken: 6, actualToken: null, attendance: "late", status: "waiting", time: "10:15 AM" },
-  { id: 107, customerName: "Vikram Das", phone: "9876543216", doctor: "Dr. Sen (Ortho)", bookedToken: 7, actualToken: 5, attendance: "present", status: "waiting", time: "10:30 AM" },
-  { id: 108, customerName: "Neha Kapoor", phone: "9876543217", doctor: "Dr. Roy (Cardio)", bookedToken: 8, actualToken: null, attendance: "pending", status: "waiting", time: "10:45 AM" },
-  { id: 109, customerName: "Karan Johar", phone: "9876543218", doctor: "Dr. Sen (Ortho)", bookedToken: 9, actualToken: null, attendance: "pending", status: "waiting", time: "11:00 AM" },
-  { id: 110, customerName: "Anjali Nair", phone: "9876543219", doctor: "Dr. Roy (Cardio)", bookedToken: 10, actualToken: null, attendance: "pending", status: "waiting", time: "11:15 AM" },
-  { id: 111, customerName: "Rohan Mehta", phone: "9876543220", doctor: "Dr. Sen (Ortho)", bookedToken: 11, actualToken: null, attendance: "pending", status: "waiting", time: "11:30 AM" },
-  { id: 112, customerName: "Pooja Hegde", phone: "9876543221", doctor: "Dr. Roy (Cardio)", bookedToken: 12, actualToken: null, attendance: "pending", status: "waiting", time: "11:45 AM" },
+  { id: 103, customerName: "Amit Patel", phone: "9876543212", doctor: "Dr. Sen (Ortho)", bookedToken: 1, actualToken: 1, attendance: "present", status: "called", time: "09:30 AM" },
+  { id: 104, customerName: "Priya Singh", phone: "9876543213", doctor: "Dr. Roy (Cardio)", bookedToken: 3, actualToken: 3, attendance: "present", status: "waiting", time: "09:45 AM" },
+  { id: 105, customerName: "Rahul Verma", phone: "9876543214", doctor: "Dr. Sen (Ortho)", bookedToken: 2, actualToken: null, attendance: "absent", status: "waiting", time: "10:00 AM" },
+  { id: 106, customerName: "Sneha Gupta", phone: "9876543215", doctor: "Dr. Roy (Cardio)", bookedToken: 4, actualToken: null, attendance: "late", status: "waiting", time: "10:15 AM" },
+  { id: 107, customerName: "Vikram Das", phone: "9876543216", doctor: "Dr. Sen (Ortho)", bookedToken: 3, actualToken: 2, attendance: "present", status: "waiting", time: "10:30 AM" },
 ];
 
 // --- HELPER COMPONENTS ---
-const Badge = ({ children, variant = 'gray' }) => {
-  const variants = {
+const Badge = ({ children, variant = 'gray' }: { children: React.ReactNode, variant?: string }) => {
+  const variants: Record<string, string> = {
     emerald: 'bg-emerald-50 text-emerald-700 border-emerald-200',
     rose: 'bg-rose-50 text-rose-700 border-rose-200',
     amber: 'bg-amber-50 text-amber-700 border-amber-200',
@@ -41,13 +36,6 @@ const Badge = ({ children, variant = 'gray' }) => {
   );
 };
 
-const StatCard = ({ title, value, color }) => (
-  <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between hover:shadow-md transition-shadow">
-    <span className="text-slate-500 text-sm font-medium">{title}</span>
-    <span className={`text-2xl font-bold mt-2 ${color}`}>{value}</span>
-  </div>
-);
-
 // --- MAIN APPLICATION COMPONENT ---
 export default function QueueManagementApp() {
   const [bookings, setBookings] = useState(initialBookings);
@@ -55,22 +43,41 @@ export default function QueueManagementApp() {
   const [filterStatus, setFilterStatus] = useState("all");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isQueuePaused, setIsQueuePaused] = useState(false);
-  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
   
   // Real-time Clock
-  const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }));
+  const [currentTime, setCurrentTime] = useState('');
   useEffect(() => {
+    setCurrentTime(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }));
     const timer = setInterval(() => setCurrentTime(new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })), 1000);
     return () => clearInterval(timer);
   }, []);
 
+  // Extract unique doctors for the Tabs/Dropdown
+  const doctorsList = useMemo(() => Array.from(new Set(bookings.map(b => b.doctor))), [bookings]);
+  const [selectedDoctor, setSelectedDoctor] = useState(doctorsList[0] || "");
+
+  // Keep selected doctor in sync if the list changes
+  useEffect(() => {
+    if (!doctorsList.includes(selectedDoctor) && doctorsList.length > 0) {
+      setSelectedDoctor(doctorsList[0]);
+    }
+  }, [doctorsList, selectedDoctor]);
+
+  // ISOLATE DATA for the selected doctor
+  const activeQueueBookings = useMemo(() => 
+    bookings.filter(b => b.doctor === selectedDoctor), 
+  [bookings, selectedDoctor]);
+
+
   // --- LOGIC HANDLERS ---
-  const handleMarkAttendance = (id, status) => {
+  const handleMarkAttendance = (id: number, status: string) => {
     setBookings(prev => prev.map(b => {
       if (b.id === id) {
         let actual = b.actualToken;
         if (status === 'present' && !actual) {
-          const maxActual = Math.max(0, ...prev.map(p => p.actualToken || 0));
+          const doctorBookings = prev.filter(p => p.doctor === b.doctor);
+          const maxActual = Math.max(0, ...doctorBookings.map(p => p.actualToken || 0));
           actual = maxActual + 1;
         }
         return { ...b, attendance: status, actualToken: actual };
@@ -79,74 +86,73 @@ export default function QueueManagementApp() {
     }));
   };
 
-  const handleUpdateStatus = (id, newStatus) => {
+  const handleUpdateStatus = (id: number, newStatus: string) => {
     setBookings(prev => prev.map(b => b.id === id ? { ...b, status: newStatus } : b));
   };
 
-  const handleAddWalkIn = (e) => {
+  const handleAddWalkIn = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.target);
-    const maxBooked = Math.max(0, ...bookings.map(b => b.bookedToken || 0));
-    const maxActual = Math.max(0, ...bookings.map(b => b.actualToken || 0));
+    const formData = new FormData(e.currentTarget);
+    const service = formData.get('service') as string;
+    
+    const serviceBookings = bookings.filter(b => b.doctor === service);
+    const maxBooked = Math.max(0, ...serviceBookings.map(b => b.bookedToken || 0));
+    const maxActual = Math.max(0, ...serviceBookings.map(b => b.actualToken || 0));
     
     const newBooking = {
       id: Date.now(),
-      customerName: formData.get('name'),
-      phone: formData.get('phone'),
-      doctor: formData.get('service'),
+      customerName: formData.get('name') as string,
+      phone: formData.get('phone') as string,
+      doctor: service,
       bookedToken: maxBooked + 1,
-      actualToken: maxActual + 1, // Walk-ins get actual token immediately
+      actualToken: maxActual + 1, 
       attendance: 'present',
       status: 'waiting',
       time: currentTime
     };
     
     setBookings([...bookings, newBooking]);
+    setSelectedDoctor(service);
     setIsModalOpen(false);
   };
 
-  const toggleDropdown = (id) => {
+  const toggleDropdown = (id: number) => {
     setActiveDropdown(activeDropdown === id ? null : id);
   };
 
-  // --- DERIVED STATE ---
+  // --- DERIVED STATE (Scoped to Active Doctor) ---
   const stats = useMemo(() => ({
-    total: bookings.length,
-    waiting: bookings.filter(b => b.status === 'waiting' && b.attendance !== 'absent').length,
-    present: bookings.filter(b => b.attendance === 'present').length,
-    serving: bookings.filter(b => b.status === 'inside').length,
-    late: bookings.filter(b => b.attendance === 'late').length,
-    visited: bookings.filter(b => b.status === 'visited').length,
-    noShow: bookings.filter(b => b.status === 'no_show').length,
-    cancelled: bookings.filter(b => b.status === 'cancelled').length,
-  }), [bookings]);
+    total: activeQueueBookings.length,
+    waiting: activeQueueBookings.filter(b => b.status === 'waiting' && b.attendance !== 'absent').length,
+    present: activeQueueBookings.filter(b => b.attendance === 'present').length,
+  }), [activeQueueBookings]);
 
-  const currentlyServing = bookings.find(b => b.status === 'inside') || bookings.find(b => b.status === 'called');
-  const nextInLine = bookings.filter(b => b.status === 'waiting' && b.attendance === 'present').sort((a, b) => a.actualToken - b.actualToken)[0];
-  const pendingAttendance = bookings.filter(b => b.attendance === 'pending').sort((a, b) => a.bookedToken - b.bookedToken).slice(0, 5);
-  const lateArrivals = bookings.filter(b => b.attendance === 'late' && b.status === 'waiting');
-
+  const currentlyServing = activeQueueBookings.find(b => b.status === 'inside') || activeQueueBookings.find(b => b.status === 'called');
+  const nextInLine = activeQueueBookings.filter(b => b.status === 'waiting' && b.attendance === 'present').sort((a, b) => (a.actualToken || 999) - (b.actualToken || 999))[0];
+  const pendingAttendance = activeQueueBookings.filter(b => b.attendance === 'pending').sort((a, b) => a.bookedToken - b.bookedToken).slice(0, 5);
+  const lateArrivals = activeQueueBookings.filter(b => b.attendance === 'late' && b.status === 'waiting');
+  
   const filteredBookings = useMemo(() => {
-    return bookings.filter(b => {
+    return activeQueueBookings.filter(b => {
       const matchesSearch = b.customerName.toLowerCase().includes(searchQuery.toLowerCase()) || 
                             b.phone.includes(searchQuery) || 
                             b.bookedToken.toString() === searchQuery;
       const matchesFilter = filterStatus === 'all' || b.status === filterStatus || b.attendance === filterStatus;
       return matchesSearch && matchesFilter;
     }).sort((a, b) => (a.actualToken || 999) - (b.actualToken || 999));
-  }, [bookings, searchQuery, filterStatus]);
+  }, [activeQueueBookings, searchQuery, filterStatus]);
 
   // --- RENDER HELPERS ---
-  const getAttendanceBadge = (status) => {
+  const getAttendanceBadge = (status: string) => {
     switch (status) {
       case 'present': return <Badge variant="emerald">Present</Badge>;
       case 'absent': return <Badge variant="rose">Absent</Badge>;
-      case 'late': return <Badge variant="amber">Late Arrival</Badge>;
+      case 'late': return <Badge variant="amber">Late</Badge>;
       default: return <Badge variant="gray">Pending</Badge>;
     }
   };
 
-  const getStatusBadge = (status) => {
+  const getStatusBadge = (status: string) => {
     switch (status) {
       case 'waiting': return <Badge variant="blue">Waiting</Badge>;
       case 'called': return <Badge variant="purple">Called</Badge>;
@@ -162,7 +168,7 @@ export default function QueueManagementApp() {
     <div className="min-h-screen bg-slate-50 text-slate-800 font-sans pb-20 md:pb-0 selection:bg-teal-100 selection:text-teal-900">
       
       {/* TOP NAVIGATION */}
-      <header className="bg-white border-b border-slate-200  z-0 shadow-sm">
+      <header className="bg-white border-b border-slate-200 z-0 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-2xl font-bold text-slate-900 flex items-center gap-2">
@@ -184,19 +190,27 @@ export default function QueueManagementApp() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
-        {/* SUMMARY CARDS */}
-        {/* <section className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4">
-          <StatCard title="Today" value={stats.total} color="text-slate-800" />
-          <StatCard title="Waiting" value={stats.waiting} color="text-blue-600" />
-          <StatCard title="Present" value={stats.present} color="text-emerald-600" />
-          <StatCard title="Serving" value={stats.serving} color="text-teal-600" />
-          <StatCard title="Late" value={stats.late} color="text-amber-600" />
-          <StatCard title="Visited" value={stats.visited} color="text-slate-400" />
-          <StatCard title="No Show" value={stats.noShow} color="text-rose-400" />
-          <StatCard title="Cancelled" value={stats.cancelled} color="text-rose-600" />
-        </section> */}
+        {/* DOCTOR / SERVICE DROPDOWN */}
+        <div className="mb-6 relative w-full sm:max-w-xs">
+          <label className="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
+            Active Doctor / Service
+          </label>
+          <div className="relative">
+            <Stethoscope className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-teal-600" />
+            <select
+              value={selectedDoctor}
+              onChange={(e) => setSelectedDoctor(e.target.value)}
+              className="w-full pl-11 pr-10 py-3 bg-white border border-slate-200 rounded-xl text-sm font-bold text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-teal-500 shadow-sm cursor-pointer hover:border-slate-300 transition-all"
+            >
+              {doctorsList.map((doc) => (
+                <option key={doc} value={doc}>{doc}</option>
+              ))}
+            </select>
+            <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 pointer-events-none" />
+          </div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           
@@ -205,7 +219,7 @@ export default function QueueManagementApp() {
             <div className={`bg-white rounded-3xl p-6 sm:p-8 shadow-sm border ${isQueuePaused ? 'border-amber-200 bg-amber-50' : 'border-teal-100 bg-gradient-to-br from-teal-50/50 to-white'}`}>
               <div className="flex justify-between items-start mb-6">
                 <div>
-                  <h2 className="text-sm font-bold tracking-wider text-teal-600 uppercase mb-1">Now Serving</h2>
+                  <h2 className="text-sm font-bold tracking-wider text-teal-600 uppercase mb-1">Now Serving • {selectedDoctor}</h2>
                   <p className="text-slate-500 text-sm flex items-center gap-2">
                     <Clock className="h-4 w-4" /> Approx Wait: {stats.waiting * 5} mins
                   </p>
@@ -214,7 +228,7 @@ export default function QueueManagementApp() {
                   onClick={() => setIsQueuePaused(!isQueuePaused)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${isQueuePaused ? 'bg-amber-100 text-amber-800 border-amber-200' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
                 >
-                  {isQueuePaused ? <><Play className="h-4 w-4"/> Resume</> : <><Pause className="h-4 w-4"/> Pause Queue</>}
+                  {isQueuePaused ? <><Play className="h-4 w-4"/> Resume</> : <><Pause className="h-4 w-4"/> Pause</>}
                 </button>
               </div>
 
@@ -223,7 +237,7 @@ export default function QueueManagementApp() {
                   {currentlyServing ? (
                     <>
                       <div className="text-6xl sm:text-7xl font-black text-slate-900 tracking-tighter">
-                        {currentlyServing.actualToken < 10 ? `0${currentlyServing.actualToken}` : currentlyServing.actualToken}
+                        {currentlyServing.actualToken! < 10 ? `0${currentlyServing.actualToken}` : currentlyServing.actualToken}
                       </div>
                       <h3 className="text-2xl font-bold text-slate-800 mt-2">{currentlyServing.customerName}</h3>
                       <p className="text-slate-500 font-medium">{currentlyServing.doctor}</p>
@@ -239,18 +253,16 @@ export default function QueueManagementApp() {
                 {nextInLine && (
                   <div className="hidden sm:block w-px h-24 bg-slate-200"></div>
                 )}
-
                 {nextInLine && (
                   <div className="text-center sm:text-left bg-white p-4 rounded-2xl border border-slate-100 shadow-sm w-full sm:w-auto">
                     <div className="text-xs font-bold tracking-wider text-slate-400 uppercase mb-1">Up Next</div>
                     <div className="text-3xl font-bold text-slate-800">
-                      {nextInLine.actualToken < 10 ? `0${nextInLine.actualToken}` : nextInLine.actualToken}
+                      {nextInLine.actualToken! < 10 ? `0${nextInLine.actualToken}` : nextInLine.actualToken}
                     </div>
                     <p className="text-slate-600 font-medium">{nextInLine.customerName}</p>
                   </div>
                 )}
               </div>
-
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <button 
                   onClick={() => {
@@ -318,14 +330,13 @@ export default function QueueManagementApp() {
                 </div>
               </div>
 
-              {/* Desktop Table */}
-              <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-left text-sm text-slate-600">
-                  <thead className="bg-slate-50 text-slate-500 uppercase text-xs font-semibold">
+              {/* Desktop Table - ADDED w-full and whitespace-nowrap */}
+              <div className="hidden md:block w-full overflow-x-auto">
+                <table className="w-full text-left text-sm text-slate-600 whitespace-nowrap">
+                  <thead className="bg-slate-50 text-slate-500 uppercase text-xs font-semibold border-y border-slate-100">
                     <tr>
                       <th className="px-6 py-4">Tokens (B/A)</th>
                       <th className="px-6 py-4">Customer</th>
-                      <th className="px-6 py-4">Service</th>
                       <th className="px-6 py-4">Attendance</th>
                       <th className="px-6 py-4">Status</th>
                       <th className="px-6 py-4 text-right">Action</th>
@@ -349,7 +360,6 @@ export default function QueueManagementApp() {
                           <div className="font-medium text-slate-900">{booking.customerName}</div>
                           <div className="text-slate-400 text-xs mt-0.5">{booking.phone}</div>
                         </td>
-                        <td className="px-6 py-4">{booking.doctor}</td>
                         <td className="px-6 py-4">{getAttendanceBadge(booking.attendance)}</td>
                         <td className="px-6 py-4">{getStatusBadge(booking.status)}</td>
                         <td className="px-6 py-4 text-right relative">
@@ -360,7 +370,6 @@ export default function QueueManagementApp() {
                              <MoreVertical className="h-5 w-5" />
                            </button>
                            
-                           {/* Actions Dropdown */}
                            {activeDropdown === booking.id && (
                              <>
                                <div className="fixed inset-0 z-40" onClick={() => setActiveDropdown(null)}></div>
@@ -368,9 +377,7 @@ export default function QueueManagementApp() {
                                  <div className="px-3 py-1 text-xs font-semibold text-slate-400 uppercase tracking-wider">Attendance</div>
                                  <button onClick={() => { handleMarkAttendance(booking.id, 'present'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-emerald-600 transition-colors">Mark Present</button>
                                  <button onClick={() => { handleMarkAttendance(booking.id, 'absent'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-rose-600 transition-colors">Mark Absent</button>
-                                 
                                  <div className="h-px bg-slate-100 my-1"></div>
-                                 
                                  <div className="px-3 py-1 text-xs font-semibold text-slate-400 uppercase tracking-wider">Status</div>
                                  <button onClick={() => { handleUpdateStatus(booking.id, 'inside'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-teal-600 transition-colors">Mark Inside</button>
                                  <button onClick={() => { handleUpdateStatus(booking.id, 'visited'); setActiveDropdown(null); }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 hover:text-teal-600 transition-colors">Mark Visited</button>
@@ -383,8 +390,8 @@ export default function QueueManagementApp() {
                     ))}
                     {filteredBookings.length === 0 && (
                       <tr>
-                        <td colSpan="6" className="px-6 py-12 text-center text-slate-500">
-                          No bookings found matching your criteria.
+                        <td colSpan={5} className="px-6 py-12 text-center text-slate-500">
+                          No bookings found for {selectedDoctor}.
                         </td>
                       </tr>
                     )}
@@ -414,7 +421,6 @@ export default function QueueManagementApp() {
                         </div>
                       </div>
                     </div>
-
                     {/* Actions Dropdown for Mobile */}
                     {activeDropdown === booking.id && (
                        <>
@@ -433,7 +439,6 @@ export default function QueueManagementApp() {
                          </div>
                        </>
                      )}
-
                     <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-100">
                        <div className="text-sm">
                           <span className="text-slate-500">Booked:</span> <strong className="text-slate-800">{booking.bookedToken}</strong>
@@ -489,7 +494,7 @@ export default function QueueManagementApp() {
               ) : (
                 <div className="text-center py-6 text-slate-500 bg-slate-50 rounded-xl border border-dashed border-slate-200">
                   <CheckCircle className="h-8 w-8 text-slate-300 mx-auto mb-2" />
-                  <p className="text-sm">All caught up! No pending attendances.</p>
+                  <p className="text-sm">All caught up for {selectedDoctor}!</p>
                 </div>
               )}
             </div>
@@ -499,7 +504,6 @@ export default function QueueManagementApp() {
                <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
                 <AlertCircle className="h-5 w-5 text-amber-500" /> Late Arrivals
               </h3>
-
               {lateArrivals.length > 0 ? (
                  <div className="space-y-4">
                  {lateArrivals.map((customer) => (
@@ -534,7 +538,6 @@ export default function QueueManagementApp() {
                 </div>
               )}
             </div>
-
           </aside>
         </div>
       </main>
@@ -566,19 +569,17 @@ export default function QueueManagementApp() {
                   <input required name="phone" type="tel" className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition-all" placeholder="Enter 10-digit number" />
                 </div>
               </div>
-
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Doctor / Service</label>
                 <div className="relative">
                   <Stethoscope className="h-5 w-5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                  <select name="service" className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition-all">
-                    <option>Dr. Roy (Cardio)</option>
-                    <option>Dr. Sen (Ortho)</option>
-                    <option>General Checkup</option>
+                  <select name="service" defaultValue={selectedDoctor} className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm appearance-none focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition-all">
+                    {doctorsList.map(doc => (
+                      <option key={doc} value={doc}>{doc}</option>
+                    ))}
                   </select>
                 </div>
               </div>
-
               <div className="pt-4 flex gap-3">
                 <button type="button" onClick={() => setIsModalOpen(false)} className="flex-1 px-4 py-2.5 text-slate-600 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl font-medium transition-colors">
                   Cancel
@@ -592,7 +593,7 @@ export default function QueueManagementApp() {
         </div>
       )}
       
-      {/* MOBILE BOTTOM NAVIGATION (Decorative for real app feel) */}
+      {/* MOBILE BOTTOM NAVIGATION */}
       <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 px-6 py-3 flex justify-between items-center z-40 pb-safe">
          <button className="flex flex-col items-center gap-1 text-teal-600">
            <Users className="h-5 w-5" />
@@ -614,7 +615,6 @@ export default function QueueManagementApp() {
            <span className="text-[10px] font-medium">Menu</span>
          </button>
       </div>
-
     </div>
   );
 }

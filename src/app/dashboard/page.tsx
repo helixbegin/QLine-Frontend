@@ -40,6 +40,13 @@ const mockSummaryStats = [
   { title: 'Avg Wait Time', value: '18m', icon: Activity, color: 'text-purple-600', bg: 'bg-purple-100' },
 ];
 
+// Added mock data for Today's Doctors
+const mockDoctors = [
+  { id: 1, name: 'Dr. R.K. Sharma', specialty: 'General Physician', time: '09:00 AM - 02:00 PM', booked: 18, status: 'Serving' },
+  { id: 2, name: 'Dr. Anita Desai', specialty: 'Pediatrician', time: '10:00 AM - 04:00 PM', booked: 12, status: 'Available' },
+  { id: 3, name: 'Dr. Sunil Das', specialty: 'Cardiologist', time: '12:00 PM - 05:00 PM', booked: 5, status: 'Offline' },
+];
+
 const mockQueue = [
   { id: 1, booked: '1', actual: '-', name: 'Rahul Sharma', attendance: 'absent', status: 'waiting', time: '10:00 AM' },
   { id: 2, booked: '2', actual: '1', name: 'Arpan Mukherjee', attendance: 'present', status: 'waiting', time: '10:15 AM' },
@@ -81,7 +88,7 @@ const StatusBadge = ({ status }: { status: string }) => {
     present: 'bg-teal-100 text-teal-700 border-teal-200',
     absent: 'bg-rose-100 text-rose-700 border-rose-200',
   };
-  
+
   return (
     <span className={`px-2.5 py-1 rounded-full text-xs font-medium border ${styles[status.toLowerCase()] || 'bg-gray-100 text-gray-700'}`}>
       {status.charAt(0).toUpperCase() + status.slice(1)}
@@ -113,53 +120,28 @@ export default function App() {
     { name: 'Business Settings', icon: Settings },
   ];
 
-  if (!isMounted) return null; // Prevent hydration mismatch
+  if (!isMounted) return null;
 
   return (
-    // REMOVED h-screen and overflow-hidden from the outer wrapper
     <div className="w-full font-sans text-slate-900 selection:bg-teal-100 selection:text-teal-900">
-      
-      {/* --- INLINE STYLES FOR ANIMATIONS --- */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(10px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in-up {
-          animation: fadeInUp 0.4s ease-out forwards;
-        }
-        .stagger-1 { animation-delay: 0.1s; }
-        .stagger-2 { animation-delay: 0.2s; }
-        .stagger-3 { animation-delay: 0.3s; }
-        .stagger-4 { animation-delay: 0.4s; }
-        
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-      `}} />
-
       {/* --- SIDEBAR OVERLAY (MOBILE) --- */}
       {isSidebarOpen && (
-        <div 
+        <div
           className="fixed inset-0 bg-slate-900/50 z-40 lg:hidden transition-opacity backdrop-blur-sm"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
       {/* --- MAIN CONTENT --- */}
-      {/* Changed <main> to <div> to prevent nested <main> tags if inside layout. Removed flex-1, h-screen, overflow-hidden */}
       <div className="flex flex-col w-full">
-     
+
         {/* --- DASHBOARD CONTENT --- */}
-        {/* Removed flex-1 and overflow-y-auto. Let the global layout handle scrolling. */}
         <div className="sm:p-6 space-y-6">
-          
+
           {/* HERO SECTION */}
           <div className="animate-fade-in-up bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-sm relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="absolute top-0 right-0 -mt-16 -mr-16 w-64 h-64 bg-gradient-to-br from-teal-50 to-emerald-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
-            
+
             <div className="relative z-10">
               <p className="text-teal-600 font-semibold mb-1">{currentDate}</p>
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mb-2">Good Morning, ABC Clinic! 👋</h2>
@@ -176,7 +158,7 @@ export default function App() {
           </div>
 
           {/* SUMMARY CARDS */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 animate-fade-in-up stagger-1">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 animate-fade-in-up">
             {mockSummaryStats.map((stat, i) => (
               <div key={i} className="bg-white p-4 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow group cursor-default">
                 <div className="flex items-start justify-between">
@@ -192,57 +174,55 @@ export default function App() {
             ))}
           </div>
 
-          {/* MAIN TWO-COLUMN LAYOUT */}
-          <div className="grid grid-cols-1 xl:grid-cols-3 gap-6 animate-fade-in-up stagger-2">
-            
-            {/* LEFT COLUMN (WIDER) */}
-            <div className="xl:col-span-2 space-y-6">
-              
-              {/* LIVE QUEUE PANEL */}
-              <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-                <div className="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/50">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.6)]"></div>
-                    <h3 className="text-lg font-bold text-slate-800">Live Queue Manager</h3>
-                  </div>
-                  <div className="flex gap-2">
-                    <button className="px-4 py-2 bg-white border border-slate-200 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50 transition-colors shadow-sm">
-                      Display Screen
-                    </button>
-                    <button className="px-4 py-2 bg-teal-600 hover:bg-teal-700 text-white rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
-                      <PlayCircle className="w-4 h-4" /> Call Next
-                    </button>
-                  </div>
-                </div>
-
-                {/* Live Stats Row */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 divide-slate-100 border-b border-slate-100 bg-white">
-                  <div className="p-5 text-center">
-                    <p className="text-slate-500 text-sm font-medium mb-1">Now Serving</p>
-                    <p className="text-4xl font-black text-indigo-600">12</p>
-                  </div>
-                  <div className="p-5 text-center">
-                    <p className="text-slate-500 text-sm font-medium mb-1">Next Token</p>
-                    <p className="text-4xl font-black text-slate-800">13</p>
-                  </div>
-                  <div className="p-5 text-center bg-rose-50/30">
-                    <p className="text-slate-500 text-sm font-medium mb-1">Late Queue</p>
-                    <p className="text-3xl font-bold text-rose-600 mt-1">2</p>
-                  </div>
-                  <div className="p-5 text-center">
-                    <p className="text-slate-500 text-sm font-medium mb-1">Approx Wait</p>
-                    <p className="text-3xl font-bold text-slate-700 mt-1">18<span className="text-lg text-slate-400 font-medium ml-1">mins</span></p>
-                  </div>
-                </div>
-              </div>
+          {/* TODAY'S DOCTORS SECTION */}
+          <div className="animate-fade-in-up space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <Activity className="w-5 h-5 text-teal-600" /> Today's Doctors on Duty
+              </h3>
             </div>
-
-            {/* RIGHT COLUMN */}
-            <div className="space-y-6 animate-fade-in-up stagger-3">
-              {/* Optional Right Column content can go back here */}
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {mockDoctors.map((doc) => (
+                <div key={doc.id} className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-4 transition-all hover:shadow-md hover:border-teal-100">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-teal-600">
+                        <User className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <h4 className="font-semibold text-slate-800">{doc.name}</h4>
+                        <p className="text-sm text-slate-500">{doc.specialty}</p>
+                      </div>
+                    </div>
+                    <span className={`px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded-full ${
+                      doc.status === 'Serving' ? 'bg-indigo-100 text-indigo-700' : 
+                      doc.status === 'Available' ? 'bg-emerald-100 text-emerald-700' : 
+                      'bg-slate-100 text-slate-600'
+                    }`}>
+                      {doc.status}
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-100 mt-2">
+                    <div className="flex flex-col">
+                      <span className="text-xs text-slate-500 flex items-center gap-1">
+                        <Clock className="w-3 h-3" /> {doc.time}
+                      </span>
+                      <span className="text-sm mt-1">
+                        <span className="text-slate-500">Booked Patients:</span> <span className="font-bold text-slate-800">{doc.booked}</span>
+                      </span>
+                    </div>
+                    {/* BUTTON TO NAVIGATE TO QUEUE */}
+                    <button className="text-sm font-medium text-teal-600 hover:text-teal-700 bg-teal-50 hover:bg-teal-100 px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 active:scale-95">
+                      View Queue <ArrowUpRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
-          
+
         </div>
       </div>
     </div>

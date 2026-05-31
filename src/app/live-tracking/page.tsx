@@ -338,9 +338,12 @@ export default function LiveTrackingPage() {
     }, 1500);
   };
 
+  const number=6294267705
+  const mess="gandu"
+
   const handleCancel = () => {
     const encodedMessage = encodeURIComponent(data.cancelMessage);
-    const whatsappUrl = `https://wa.me/${data.whatsappNumber}?text=${encodedMessage}`;
+    const whatsappUrl = `https://wa.me/${number}?text=${mess}`;
     window.open(whatsappUrl, '_blank');
   };
 
@@ -397,7 +400,7 @@ export default function LiveTrackingPage() {
             </motion.div>
 
             {/* Desktop Cancel Button (Hidden on Mobile) */}
-            <div className="hidden lg:block pt-2">
+            {/* <div className="hidden lg:block pt-2">
               <button 
                 onClick={handleCancel}
                 className="w-full bg-white hover:bg-red-50 text-red-600 border-2 border-red-100 font-bold text-lg py-4 px-6 rounded-2xl shadow-sm flex items-center justify-center gap-3 transition-colors active:scale-95 group"
@@ -406,7 +409,7 @@ export default function LiveTrackingPage() {
                 Cancel Booking
               </button>
               <p className="text-center text-xs text-gray-400 mt-3 font-medium">Opens WhatsApp to process cancellation</p>
-            </div>
+            </div> */}
           </div>
 
         </main>

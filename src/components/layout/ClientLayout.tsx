@@ -33,6 +33,11 @@ export default function DashboardLayout({ children }: Props) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
 
+  console.log(pathname)
+  if(pathname==="/"){
+    return <>{children}</>
+  }
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] font-sans">
       {/* MOBILE HEADER */}
