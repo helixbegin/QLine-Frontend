@@ -415,7 +415,7 @@ export default function LiveTrackingPage() {
         </main>
 
         {/* Mobile Sticky Cancel Button (Hidden on Desktop) */}
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-white via-white/95 to-transparent z-40 pb-6 pointer-events-none">
+        {/* <div className="lg:hidden fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-white via-white/95 to-transparent z-40 pb-6 pointer-events-none">
           <div className="max-w-md mx-auto pointer-events-auto">
             <button 
               onClick={handleCancel}
@@ -425,7 +425,7 @@ export default function LiveTrackingPage() {
               Cancel Booking
             </button>
           </div>
-        </div>
+        </div> */}
 
       </div>
     </div>

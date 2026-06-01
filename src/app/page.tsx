@@ -1,12 +1,13 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { 
-  Menu, X, Smartphone, Users, Clock, Link as LinkIcon, LayoutDashboard, 
-  Briefcase, CheckCircle2, ChevronRight, Activity, CalendarCheck, ShieldCheck, 
-  Zap, ArrowRight, ScanLine, MessageSquare, Ticket, Settings2, BarChart3, 
+import {
+  Menu, X, Smartphone, Users, Clock, Link as LinkIcon, LayoutDashboard,
+  Briefcase, CheckCircle2, ChevronRight, Activity, CalendarCheck, ShieldCheck,
+  Zap, ArrowRight, ScanLine, MessageSquare, Ticket, Settings2, BarChart3,
   Stethoscope, Scissors, Wrench, Glasses, Store
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import Link from 'next/link';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -50,9 +51,9 @@ const Navbar = () => {
               ))}
             </div>
             <div className="flex items-center space-x-4 border-l pl-6 border-slate-200">
-              <button className="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors">
+              <Link href="/login" className="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors">
                 Login
-              </button>
+              </Link>
               <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-full font-medium text-sm transition-all shadow-md shadow-indigo-200 hover:shadow-lg hover:-translate-y-0.5">
                 Register Business
               </button>
@@ -68,7 +69,7 @@ const Navbar = () => {
         </div>
       </div>
 
-  
+
     </nav>
   );
 };
@@ -85,42 +86,42 @@ const Hero = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-          
+
           {/* Text Content */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-2xl"
           >
-            
-            
+
+
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
               Smart Queue Management for <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">Modern Businesses</span>
             </h1>
-            
+
             <p className="text-lg sm:text-xl text-slate-600 mb-6 leading-relaxed">
               QueueLine helps businesses manage appointments, customer queues, live token tracking and attendance — all powered through WhatsApp and one easy dashboard.
             </p>
-            
+
             <p className="text-sm font-medium text-slate-500 mb-8 border-l-2 border-indigo-200 pl-4">
               Built for clinics, salons, service centers, consultation offices and appointment-based businesses.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row gap-4">
               <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all shadow-lg shadow-indigo-200 hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2">
                 Register Business
                 <ArrowRight size={20} />
               </button>
-              <button className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold text-lg transition-all flex items-center justify-center">
+              <Link href="/login" className="bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-8 py-4 rounded-xl font-semibold text-lg transition-all flex items-center justify-center">
                 Login to Dashboard
-              </button>
+              </Link>
             </div>
-            
+
             <div className="mt-10 flex items-center gap-4 text-sm text-slate-500">
               <div className="flex -space-x-2">
-                {[1,2,3,4].map((i) => (
-                  <img key={i} className="w-8 h-8 rounded-full border-2 border-white" src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
+                {[1, 2, 3, 4].map((i) => (
+                  <img key={i} className="w-8 h-8 rounded-full border-2 border-white" src={`https://i.pravatar.cc/100?img=${i + 10}`} alt="User" />
                 ))}
               </div>
               <p>Trusted by <span className="font-semibold text-slate-700">500+</span> businesses</p>
@@ -128,7 +129,7 @@ const Hero = () => {
           </motion.div>
 
           {/* Hero Illustration / Dashboard Preview */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -137,10 +138,10 @@ const Hero = () => {
             {/* Abstract Decorative Elements */}
             <div className="absolute inset-0 bg-gradient-to-tr from-indigo-100 to-white rounded-3xl transform rotate-3 scale-105 opacity-50 border border-white/50 shadow-xl" />
             <div className="absolute inset-0 bg-gradient-to-bl from-purple-100 to-white rounded-3xl transform -rotate-2 scale-105 opacity-50 border border-white/50 shadow-xl" />
-            
+
             {/* Main Dashboard UI Mockup */}
             <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden z-10 flex flex-col h-[500px]">
-              
+
               {/* Mockup Header */}
               <div className="bg-slate-50 px-4 py-3 border-b border-slate-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -157,14 +158,14 @@ const Hero = () => {
                 {/* Stats Row */}
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
-                    <div className="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1"><Users size={12}/> Waiting</div>
+                    <div className="text-xs text-slate-500 font-medium mb-1 flex items-center gap-1"><Users size={12} /> Waiting</div>
                     <div className="text-2xl font-bold text-slate-800">12</div>
                   </div>
                   <div className="bg-white p-3 rounded-xl border border-slate-100 shadow-sm relative overflow-hidden">
                     <div className="absolute right-0 bottom-0 opacity-10">
                       <Zap size={40} />
                     </div>
-                    <div className="text-xs text-emerald-600 font-medium mb-1 flex items-center gap-1"><Activity size={12}/> Serving Now</div>
+                    <div className="text-xs text-emerald-600 font-medium mb-1 flex items-center gap-1"><Activity size={12} /> Serving Now</div>
                     <div className="text-2xl font-bold text-emerald-600">T-42</div>
                   </div>
                 </div>
@@ -175,11 +176,11 @@ const Hero = () => {
                     <h3 className="text-sm font-semibold text-slate-700">Live Queue</h3>
                     <span className="text-[10px] bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full font-medium animate-pulse">Live</span>
                   </div>
-                  
+
                   <div className="flex-1 p-2 space-y-2 overflow-hidden relative">
                     {/* Gradient fade for bottom */}
                     <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-white to-transparent z-10" />
-                    
+
                     {/* Active Token */}
                     <div className="p-3 bg-emerald-50 border border-emerald-100 rounded-lg flex items-center justify-between">
                       <div className="flex items-center gap-3">
@@ -232,7 +233,7 @@ const Hero = () => {
               </div>
             </div>
 
-           
+
 
           </motion.div>
         </div>
@@ -300,7 +301,7 @@ const WhyQueueLine = () => {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {reasons.map((reason, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -325,12 +326,12 @@ const WhyQueueLine = () => {
 
 const HowItWorks = () => {
   const steps = [
-    { num: "01", title: "Customer scans QR", desc: "Scan the QR code placed at your storefront or share via link.", icon: <ScanLine size={24}/> },
-    { num: "02", title: "WhatsApp opens", desc: "Automatically opens a WhatsApp chat with a pre-filled message.", icon: <MessageSquare size={24}/> },
-    { num: "03", title: "Book appointment", desc: "Customer confirms their details and books their spot.", icon: <CalendarCheck size={24}/> },
-    { num: "04", title: "Get tracking link", desc: "QueueLine generates a token number and live tracking link.", icon: <LinkIcon size={24}/> },
-    { num: "05", title: "Admin manages live", desc: "You manage the queue order from your dashboard.", icon: <LayoutDashboard size={24}/> },
-    { num: "06", title: "Live wait tracking", desc: "Customer tracks their wait time on their phone, arriving just in time.", icon: <Clock size={24}/> },
+    { num: "01", title: "Customer scans QR", desc: "Scan the QR code placed at your storefront or share via link.", icon: <ScanLine size={24} /> },
+    { num: "02", title: "WhatsApp opens", desc: "Automatically opens a WhatsApp chat with a pre-filled message.", icon: <MessageSquare size={24} /> },
+    { num: "03", title: "Book appointment", desc: "Customer confirms their details and books their spot.", icon: <CalendarCheck size={24} /> },
+    { num: "04", title: "Get tracking link", desc: "QueueLine generates a token number and live tracking link.", icon: <LinkIcon size={24} /> },
+    { num: "05", title: "Admin manages live", desc: "You manage the queue order from your dashboard.", icon: <LayoutDashboard size={24} /> },
+    { num: "06", title: "Live wait tracking", desc: "Customer tracks their wait time on their phone, arriving just in time.", icon: <Clock size={24} /> },
   ];
 
   return (
@@ -346,10 +347,10 @@ const HowItWorks = () => {
         <div className="hidden md:block relative">
           {/* Connection Line - Fixed position to center with icons (h-16 = 4rem, so top-8 = 2rem) */}
           <div className="absolute top-8 left-0 w-full h-0.5 bg-indigo-100 -translate-y-1/2" />
-          
+
           <div className="grid grid-cols-3 lg:grid-cols-6 gap-6 relative z-10">
             {steps.map((step, index) => (
-              <motion.div 
+              <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -374,9 +375,9 @@ const HowItWorks = () => {
           {steps.map((step, index) => (
             <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
               <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-indigo-100 text-indigo-600 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                 <span className="font-bold text-xs">{step.num}</span>
+                <span className="font-bold text-xs">{step.num}</span>
               </div>
-              
+
               <div className="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-100 bg-white shadow-sm ml-4">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="text-indigo-500">{step.icon}</div>
@@ -395,14 +396,14 @@ const HowItWorks = () => {
 
 const FeatureShowcase = () => {
   const features = [
-    { title: "WhatsApp Booking", icon: <MessageSquare size={20}/>, desc: "Instant bookings without app downloads." },
-    { title: "Live Dashboard", icon: <LayoutDashboard size={20}/>, desc: "See your whole queue at a glance." },
-    { title: "Smart Token System", icon: <Ticket size={20}/>, desc: "Separate 'booked' and 'actual' queue tokens." },
-    { title: "Late Arrival Handling", icon: <Clock size={20}/>, desc: "Automatically handle customers who show up late." },
-    { title: "Walk-in Support", icon: <Users size={20}/>, desc: "Seamlessly merge online and walk-in customers." },
-    { title: "Multi-Service Mgt", icon: <Settings2 size={20}/>, desc: "Manage multiple doctors or services." },
-    { title: "Analytics & Reports", icon: <BarChart3 size={20}/>, desc: "Track peak hours, average wait times, etc." },
-    { title: "Public Tracking Page", icon: <LinkIcon size={20}/>, desc: "Let customers wait anywhere comfortably." },
+    { title: "WhatsApp Booking", icon: <MessageSquare size={20} />, desc: "Instant bookings without app downloads." },
+    { title: "Live Dashboard", icon: <LayoutDashboard size={20} />, desc: "See your whole queue at a glance." },
+    { title: "Smart Token System", icon: <Ticket size={20} />, desc: "Separate 'booked' and 'actual' queue tokens." },
+    { title: "Late Arrival Handling", icon: <Clock size={20} />, desc: "Automatically handle customers who show up late." },
+    { title: "Walk-in Support", icon: <Users size={20} />, desc: "Seamlessly merge online and walk-in customers." },
+    { title: "Multi-Service Mgt", icon: <Settings2 size={20} />, desc: "Manage multiple doctors or services." },
+    { title: "Analytics & Reports", icon: <BarChart3 size={20} />, desc: "Track peak hours, average wait times, etc." },
+    { title: "Public Tracking Page", icon: <LinkIcon size={20} />, desc: "Let customers wait anywhere comfortably." },
   ];
 
   return (
@@ -438,12 +439,12 @@ const FeatureShowcase = () => {
 
 const BusinessTypes = () => {
   const businesses = [
-    { name: "Clinics", icon: <Stethoscope size={32} strokeWidth={1.5}/>, color: "text-blue-500", bg: "bg-blue-50" },
-    { name: "Salons", icon: <Scissors size={32} strokeWidth={1.5}/>, color: "text-pink-500", bg: "bg-pink-50" },
-    { name: "Diagnostics", icon: <Activity size={32} strokeWidth={1.5}/>, color: "text-teal-500", bg: "bg-teal-50" },
-    { name: "Consultation", icon: <Briefcase size={32} strokeWidth={1.5}/>, color: "text-amber-500", bg: "bg-amber-50" },
-    { name: "Service Center", icon: <Wrench size={32} strokeWidth={1.5}/>, color: "text-indigo-500", bg: "bg-indigo-50" },
-    { name: "Retail Shops", icon: <Store size={32} strokeWidth={1.5}/>, color: "text-emerald-500", bg: "bg-emerald-50" },
+    { name: "Clinics", icon: <Stethoscope size={32} strokeWidth={1.5} />, color: "text-blue-500", bg: "bg-blue-50" },
+    { name: "Salons", icon: <Scissors size={32} strokeWidth={1.5} />, color: "text-pink-500", bg: "bg-pink-50" },
+    { name: "Diagnostics", icon: <Activity size={32} strokeWidth={1.5} />, color: "text-teal-500", bg: "bg-teal-50" },
+    { name: "Consultation", icon: <Briefcase size={32} strokeWidth={1.5} />, color: "text-amber-500", bg: "bg-amber-50" },
+    { name: "Service Center", icon: <Wrench size={32} strokeWidth={1.5} />, color: "text-indigo-500", bg: "bg-indigo-50" },
+    { name: "Retail Shops", icon: <Store size={32} strokeWidth={1.5} />, color: "text-emerald-500", bg: "bg-emerald-50" },
   ];
 
   return (
@@ -452,10 +453,10 @@ const BusinessTypes = () => {
         <div className="text-center mb-16">
           <h3 className="text-3xl font-bold text-slate-900">Built for every appointment based business</h3>
         </div>
-        
+
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-8">
           {businesses.map((biz, index) => (
-            <motion.div 
+            <motion.div
               key={index}
               whileHover={{ y: -5 }}
               className="flex flex-col items-center p-6 bg-white rounded-2xl border border-slate-100 hover:shadow-xl transition-all cursor-pointer"
@@ -494,9 +495,9 @@ const Benefits = () => {
     <section className="py-24 bg-slate-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-2 gap-12 lg:gap-24">
-          
+
           {/* Customer Benefits */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -521,7 +522,7 @@ const Benefits = () => {
           </motion.div>
 
           {/* Owner Benefits */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -556,7 +557,7 @@ const DashboardPreview = () => {
     <section className="py-24 bg-white overflow-hidden relative">
       {/* Decorative bg */}
       <div className="absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-slate-50 to-white" />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Command Center For Your Business</h2>
@@ -564,7 +565,7 @@ const DashboardPreview = () => {
         </div>
 
         {/* Big Dashboard Mockup */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -593,7 +594,7 @@ const DashboardPreview = () => {
               <div className="space-y-1">
                 {['Dashboard', 'Live Queue', 'Bookings', 'Customers', 'Settings'].map((item, i) => (
                   <div key={item} className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-3 ${i === 1 ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-50'}`}>
-                    {i === 1 && <Activity size={18}/>}
+                    {i === 1 && <Activity size={18} />}
                     {i !== 1 && <div className="w-4 h-4 rounded bg-slate-200"></div>}
                     {item}
                   </div>
@@ -638,7 +639,7 @@ const DashboardPreview = () => {
                   <div className="col-span-1">Status</div>
                   <div className="col-span-1 text-right">Action</div>
                 </div>
-                
+
                 <div className="flex-1 overflow-hidden p-2 space-y-2">
                   {/* Row 1 - Serving */}
                   <div className="grid grid-cols-5 gap-4 px-4 py-3 bg-emerald-50 rounded-lg border border-emerald-100 items-center">
@@ -661,7 +662,7 @@ const DashboardPreview = () => {
                     <div className="col-span-1"><span className="bg-slate-100 text-slate-500 font-bold w-8 h-8 rounded-full flex items-center justify-center">14</span></div>
                     <div className="col-span-2"><div className="font-medium text-slate-600">Amit Kumar</div><div className="text-xs text-slate-400">WhatsApp Booking</div></div>
                     <div className="col-span-1"><span className="text-slate-500 bg-slate-100 px-2 py-1 rounded text-xs font-medium">Not Arrived</span></div>
-                    <div className="col-span-1 text-right"><button className="text-slate-400 hover:text-slate-600"><Settings2 size={16}/></button></div>
+                    <div className="col-span-1 text-right"><button className="text-slate-400 hover:text-slate-600"><Settings2 size={16} /></button></div>
                   </div>
                 </div>
               </div>
@@ -679,7 +680,7 @@ const CTA = () => {
       {/* Background with modern gradient */}
       <div className="absolute inset-0 bg-slate-900" />
       <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/50 to-purple-900/50" />
-      
+
       {/* Abstract shapes */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-indigo-500/20 blur-3xl" />
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-purple-500/20 blur-3xl" />
@@ -697,7 +698,7 @@ const CTA = () => {
           <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
             Join QueueLine and manage appointments, queues, and customer flow with ease. Upgrade your business experience today.
           </p>
-          
+
           <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <button className="w-full sm:w-auto bg-indigo-500 hover:bg-indigo-400 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:-translate-y-1">
               Register Business
@@ -718,7 +719,7 @@ const Footer = () => {
     <footer className="bg-white border-t border-slate-200 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          
+
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-4">
               <div className="bg-indigo-600 text-white p-1 rounded-lg">
@@ -733,7 +734,7 @@ const Footer = () => {
             </p>
             <div className="flex gap-4">
               {/* Social Placeholders */}
-              {[1,2,3].map(i => (
+              {[1, 2, 3].map(i => (
                 <div key={i} className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 transition-colors cursor-pointer">
                   <div className="w-4 h-4 bg-current rounded-sm"></div>
                 </div>
